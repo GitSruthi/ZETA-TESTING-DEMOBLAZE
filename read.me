@@ -1,0 +1,54 @@
+# Demoblaze Test Automation Framework
+
+## Overview
+This project automates key user flows on [Demoblaze.com](https://www.demoblaze.com/) using **WebdriverIO**, **Cucumber (BDD)**, and **TypeScript**.  
+It validates core e-commerce functionalities such as login, product selection, add-to-cart, checkout, and cart management.
+
+---
+
+## Design Decisions
+- **WebdriverIO + Cucumber**:  
+  Chosen for clear, human-readable BDD scenarios that improve collaboration between QA, Dev, and Product teams.
+- **TypeScript**:  
+  Ensures strong typing, better IDE support, and reduces runtime errors.
+- **Page Object Model (POM)**:  
+  Separates UI locators and test logic, improving maintainability and reusability.
+- **Dynamic waits over static pauses**:  
+  Replaced `browser.pause()` with `waitUntil()` and explicit waits for reliability across environments.
+- **Global variables for state**:  
+  Used temporary global variables to pass product name and price across steps for validation in cart and checkout.
+
+---
+
+## Assumptions
+- Tests are executed on a **dedicated QA or staging environment** with stable product data.
+- The application UI structure (e.g., product names, price locators) remains consistent.
+- Network conditions and backend APIs are available during test runs.
+- Each scenario starts from a clean state (cart is empty or data reset before execution).
+
+---
+
+## Tradeoffs
+- **Global state management**:  
+  Simplifies data sharing across steps but can lead to data leakage if scenarios are run in parallel.
+- **Static locators for demo purposes**:  
+  XPath and class selectors are used directly for readability, but in a larger system, we would centralize and version them.
+- **Limited mocking**:  
+  Since Demoblaze is a live demo app, service mocking (e.g., WireMock) isn’t implemented here, but would be essential in real projects for deterministic testing.
+- **Minimal error recovery**:  
+  Retry logic and resilience (like handling slow responses) are simplified to keep the framework lightweight for demonstration.
+
+---
+
+## Future Improvements
+- Introduce **fixture management** for test data creation and cleanup.
+- Integrate **BrowserStack** or **Sauce Labs** for cross-browser/device testing.
+- Add **CI/CD pipeline (GitHub Actions / Jenkins)** for automated execution and reporting.
+- Replace globals with **Cucumber World or shared context** for parallel-safe execution.
+
+---
+
+## How to Run
+```bash
+npm install
+npx wdio run wdio.conf.ts

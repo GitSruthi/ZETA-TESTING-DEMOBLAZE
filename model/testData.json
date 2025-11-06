@@ -1,0 +1,11 @@
+{
+  "users": {
+    "valid": {"username": "srt5", "password": "pass123"},
+    "invalid": {"username": "srt5", "password": "wrongpass"}
+  },
+  "checkout": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "zip": "12345"
+  }
+}
